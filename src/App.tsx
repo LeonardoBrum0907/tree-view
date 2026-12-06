@@ -1,9 +1,14 @@
+export function sum(a: number, b: number) {
+   return a + b;
+}
+
 function App() {
-  return (
-    <>
-      <h1>Hello world</h1>
-    </>
-  )
+   const result = sum(1, 1);
+   return (
+      <>
+         <h1>{result}</h1>
+      </>
+   )
 }
 
 export default App
