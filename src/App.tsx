@@ -5,10 +5,15 @@ function App() {
 
    return (
       <>
-         {loading ? (
-            <h1>Carregando...</h1>
-         ) :
-            data.map(item => (<h1>{item.name}</h1>))
+         {
+            loading ?
+               (
+                  <h1>Carregando...</h1>
+               ) :
+               data.map(item => (<p key={item.id}>{item.name}</p>))
+         }
+         {
+            error && (<p>{error?.message}</p>)
          }
       </>
    )
