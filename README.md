@@ -22,17 +22,17 @@ Construir uma aplicação de visualização em árvore, onde mostre os ativos da
 - A árvore de ativos é a funcionalidade principal, oferecendo uma representação visual em árvore da hierarquia de ativos da empresa
 - Sub-funcionalidades:
    1. Visualização:
-      - Apresentar uma estrutura de árvore dinamica exibindo componentes, ativos e localização
+      - Apresentar uma estrutura de árvore dinâmica exibindo componentes, ativos e localização
    2. Filtros:
       - Busca de texto: usuários podem buscar por componentes/ativos/localizações específicos dentro da hierarquia de ativos.
       - Sensores de energia: implemente um filtro para isolar os sensores de energia dentro da árvore.
-      - Status critico do sensor: integre um filtro para identificar um ativo com statis critico do sensor.
+      - Status critico do sensor: integre um filtro para identificar um ativo com status crítico do sensor (status crítico corresponde a `alert`).
    3. Quando os filtros estão aplicados, o ativo pai *NÃO PODE SER ESCONDIDO*. O usuário deve conhecer o caminho completo do ativo. Os itens que não são relacionados ao caminho do ativo, devem ser escondidos.
 
 ---
 
 ### Dados Técnicos
-Você tem Ativos e localizações, você percisa relacionar ambos para construir a árvore.
+Você tem Ativos e localizações, você precisa relacionar ambos para construir a árvore.
 
 *Coleção de localizações*
 Contém apenas localizações e sub-localizações (composta por name, id e parentId opcionalmente)
@@ -54,7 +54,7 @@ Se uma localização possuí um parentId, significa que é uma sub-localização
 ```
 
 *Coleção de Ativos*
-Contém ativos, sub-ativos e componentes (composto pr name, id e locationId opcionalemnte, parentId e sensorType)
+Contém ativos, sub-ativos e componentes (composto pr name, id e locationId opcionalmente, parentId e sensorType)
 
 Se o item tem um sensorType, significa que é um componente. Se não tem uma localização ou um parentId, significa que ele não está vinculado a nenhum ativo ou local na árvore.
 ```json
@@ -71,7 +71,7 @@ Se o item tem um sensorType, significa que é um componente. Se não tem uma loc
 }
 ```
 
-Se o item tem uma localização e não tem u sensorId, siginifica qu eele é um ativo com uma localização como pai, de coleção de localização.
+Se o item tem uma localização e não tem um sensorId, siginifica qu eele é um ativo com uma localização como pai, de coleção de localização.
 ```json
 //location/asset
 {
