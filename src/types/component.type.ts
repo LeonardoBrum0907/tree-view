@@ -5,5 +5,4 @@ export interface Component extends Asset {
    sensorType: 'energy' | 'vibration' 
    status: 'operating' | 'alert' 
    gatewayId: string
-   isComponent: boolean
 }
