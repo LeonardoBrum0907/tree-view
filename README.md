@@ -1,41 +1,41 @@
 ### Desafio
-Construir uma aplicação de visualização em árvore, onde mostre os ativos das empresas. Essa árvore é composta por components, ativos e localização
+Construir uma aplicação de visualização em árvore que mostre os ativos das empresas. Essa árvore é composta por componentes, ativos e localizações.
 
-*Components*
-- são as partes que constituem um ativo;
-- componentes são tipicamente associados a um ativo, mas o cliente pode querer adicionar componentes sem um ativo como pai ou localização como pai (direto na raiz);
-- componentes normalmente incluem sensores de vibração ou energia, e status operating ou alert
+*Componentes*
+- São as partes que constituem um ativo;
+- Componentes são tipicamente associados a um ativo, mas o cliente pode querer adicionar componentes sem um ativo ou uma localização como pai (direto na raiz);
+- Componentes normalmente incluem sensores de vibração ou de energia e têm status `operating` ou `alert`.
 
 *Ativos/Sub-ativos*
-- ativos são um conjunto de componentes;
-- alguns ativos são muito grandes, como uma esteira transportadora e eles podem conter N sub-ativos;
-- você pode saber se um item é um ativo, se ele tem outro ativo ou componente como filho.
+- Ativos são um conjunto de componentes;
+- Alguns ativos são muito grandes, como uma esteira transportadora, e podem conter N sub-ativos;
+- Você pode saber que um item é um ativo se ele tiver outro ativo ou um componente como filho.
 
 *Localização/Sub-localização*
-- localização representa um local onde os ativos são localizados. Para grandes localizações, os clientes podem querer dividir eles para manter suas hierarquias mais organizadas. Portanto, localizações podem conter N sub-localizações.
+- Uma localização representa o local onde os ativos estão. Os clientes podem querer dividir localizações grandes para manter suas hierarquias mais organizadas. Portanto, localizações podem conter N sub-localizações.
 
 ---
 
 ### Funcionalidades
 
 *Página de ativos*
-- A árvore de ativos é a funcionalidade principal, oferecendo uma representação visual em árvore da hierarquia de ativos da empresa
-- Sub-funcionalidades:
+- A árvore de ativos é a funcionalidade principal, oferecendo uma representação visual em árvore da hierarquia de ativos da empresa.
+- Subfuncionalidades:
    1. Visualização:
-      - Apresentar uma estrutura de árvore dinamica exibindo componentes, ativos e localização
+      - Apresentar uma estrutura de árvore dinâmica exibindo componentes, ativos e localizações.
    2. Filtros:
-      - Busca de texto: usuários podem buscar por componentes/ativos/localizações específicos dentro da hierarquia de ativos.
-      - Sensores de energia: implemente um filtro para isolar os sensores de energia dentro da árvore.
-      - Status critico do sensor: integre um filtro para identificar um ativo com statis critico do sensor.
-   3. Quando os filtros estão aplicados, o ativo pai *NÃO PODE SER ESCONDIDO*. O usuário deve conhecer o caminho completo do ativo. Os itens que não são relacionados ao caminho do ativo, devem ser escondidos.
+      - Busca de texto: os usuários podem buscar componentes, ativos ou localizações específicos dentro da hierarquia de ativos.
+      - Sensores de energia: implementar um filtro para isolar os sensores de energia dentro da árvore.
+      - Status crítico do sensor: integrar um filtro para identificar ativos com sensor em status crítico.
+   3. Quando os filtros estiverem aplicados, o ativo pai *NÃO PODE SER ESCONDIDO*. O usuário deve conhecer o caminho completo do ativo. Os itens que não estão relacionados ao caminho do ativo devem ser escondidos.
 
 ---
 
 ### Dados Técnicos
-Você tem Ativos e localizações, você percisa relacionar ambos para construir a árvore.
+Você tem ativos e localizações e precisa relacionar ambos para construir a árvore.
 
 *Coleção de localizações*
-Contém apenas localizações e sub-localizações (composta por name, id e parentId opcionalmente)
+Contém apenas localizações e sub-localizações (compostas por `name`, `id` e, opcionalmente, `parentId`).
 ```json
 {
   "id": "65674204664c41001e91ecb4",
@@ -44,7 +44,7 @@ Contém apenas localizações e sub-localizações (composta por name, id e pare
 }
 ```
 
-Se uma localização possuí um parentId, significa que é uma sub-localização
+Se uma localização possui um `parentId`, significa que é uma sub-localização.
 ```json
 {
   "id": "656a07b3f2d4a1001e2144bf",
@@ -53,10 +53,10 @@ Se uma localização possuí um parentId, significa que é uma sub-localização
 }
 ```
 
-*Coleção de Ativos*
-Contém ativos, sub-ativos e componentes (composto pr name, id e locationId opcionalemnte, parentId e sensorType)
+*Coleção de ativos*
+Contém ativos, sub-ativos e componentes (compostos por `name`, `id` e, opcionalmente, `locationId`, `parentId` e `sensorType`).
 
-Se o item tem um sensorType, significa que é um componente. Se não tem uma localização ou um parentId, significa que ele não está vinculado a nenhum ativo ou local na árvore.
+Se o item tem um `sensorType`, significa que é um componente. Se não tem uma localização nem um `parentId`, significa que ele não está vinculado a nenhum ativo ou localização na árvore.
 ```json
 //root/component
 {
@@ -71,7 +71,7 @@ Se o item tem um sensorType, significa que é um componente. Se não tem uma loc
 }
 ```
 
-Se o item tem uma localização e não tem u sensorId, siginifica qu eele é um ativo com uma localização como pai, de coleção de localização.
+Se o item tem uma localização e não tem um `sensorId`, significa que ele é um ativo cujo pai é uma localização da coleção de localizações.
 ```json
 //location/asset
 {
@@ -81,7 +81,7 @@ Se o item tem uma localização e não tem u sensorId, siginifica qu eele é um 
 }
 ```
 
-Se o item tem um parentId e não tem um sensorId, significa que ele é um ativo com outro ativo como pai.
+Se o item tem um `parentId` e não tem um `sensorId`, significa que ele é um ativo com outro ativo como pai.
 ```json
 //asset/sub-asset
 {
@@ -91,7 +91,7 @@ Se o item tem um parentId e não tem um sensorId, significa que ele é um ativo 
 }
 ```
 
-Se o item tem um sensorType, significa que é um componente. Se tem uma localização ou um parentId, significa que ele tem um ativo ou localização como pai.
+Se o item tem um `sensorType`, significa que é um componente. Se tem uma localização ou um `parentId`, significa que ele tem um ativo ou uma localização como pai.
 ```json
 //asset/component
 {
