@@ -4,7 +4,7 @@ Construir uma aplicação de visualização em árvore, onde mostre os ativos da
 *Components*
 - são as partes que constituem um ativo;
 - componentes são tipicamente associados a um ativo, mas o cleinte pode querer adicionar componentes sem um ativo como pai ou localização como pai (direto na raiz);
-- componentes normalmente incluem sensores de energia e vibração, eles tem status de alerta e operação.
+- componentes normalmente incluem sensores de vibração ou energia, e status operating ou alert
 
 *Ativos/Sub-ativos*
 - ativos são um conjunto de componentes;
