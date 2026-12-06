@@ -3,19 +3,17 @@ import { useCompanies } from "./hooks/use-companies"
 function App() {
    const { data, loading, error } = useCompanies()
 
+   if (loading) return <p>Carregando...</p>
+   if (error) return <p>{error.message}</p>
+
    return (
-      <>
+      <ul>
          {
-            loading ?
-               (
-                  <h1>Carregando...</h1>
-               ) :
-               data.map(item => (<p key={item.id}>{item.name}</p>))
+            data.map((company) => (
+               <li key={company.id}>{company.name}</li>
+            ))
          }
-         {
-            error && (<p>{error?.message}</p>)
-         }
-      </>
+      </ul>
    )
 }
 
