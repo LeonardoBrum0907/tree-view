@@ -1,3 +1,5 @@
-import type { Asset } from "./asset.type";
-
-export type Location = Omit<Asset, 'locationId'>
+export type Location = {
+   id: string
+   name: string
+   parentId: string | null
+}
